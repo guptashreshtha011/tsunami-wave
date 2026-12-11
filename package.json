@@ -1,0 +1,77 @@
+{
+  "name": "tsunami-wave",
+  "version": "1.0.0",
+  "description": "A zero-dependency, customizable tsunami & ocean wave background library with procedural ambient sea audio for React and Vanilla JS.",
+  "license": "MIT",
+  "author": "Shreshtha Gupta",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guptashreshtha011/tsunami-wave.git"
+  },
+  "homepage": "https://github.com/guptashreshtha011/tsunami-wave#readme",
+  "bugs": {
+    "url": "https://github.com/guptashreshtha011/tsunami-wave/issues"
+  },
+  "keywords": [
+    "tsunami",
+    "wave",
+    "ocean",
+    "canvas",
+    "background",
+    "animation",
+    "sakura-rain",
+    "react",
+    "vanilla-js",
+    "typescript"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.mjs",
+      "require": "./dist/core.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.mjs",
+      "require": "./dist/react.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite playground --port 5173",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}
