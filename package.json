@@ -1,6 +1,6 @@
 {
   "name": "tsunami-wave",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A zero-dependency, customizable tsunami & ocean wave background library with procedural ambient sea audio for React and Vanilla JS.",
   "license": "MIT",
   "author": "Shreshtha Gupta",
