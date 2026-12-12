@@ -5,7 +5,7 @@ interface RgbaColor {
   a: number;
 }
 
-const DEFAULT_FALLBACK_COLOR: RgbaColor = { r: 21, g: 101, b: 148, a: 1 };
+const DEFAULT_FALLBACK_COLOR: RgbaColor = { r: 10, g: 79, b: 107, a: 1 };
 
 /**
  * Parses common hex and rgb/rgba CSS color strings into normalized RGBA channels.
@@ -77,19 +77,28 @@ function lerpRgba(a: RgbaColor, b: RgbaColor, t: number): RgbaColor {
 }
 
 export interface LayerFillColors {
+  /** Translucent luminous crest edge tone. */
   crest: string;
+  /** Bright aqua/light subsurface scattering band just beneath the crest. */
+  subsurface: string;
+  /** Rich mid-water body tone. */
+  mid: string;
+  /** Deep abyssal base tone. */
   deep: string;
+  /** Specular glint tint for crest highlights. */
+  glint: string;
 }
 
 /**
  * Maps an arbitrary palette of CSS colors to an exact number of back-to-front wave layers,
- * producing translucent crest stops and deeper abyssal bottom stops for depth perception.
+ * producing multi-stop oceanic shading (translucent crest lip -> subsurface scattering ->
+ * mid-body -> deep abyssal base) for realistic 3D water depth.
  */
 export function resolveLayerPalette(
   colors: string[],
   layerCount: number
 ): LayerFillColors[] {
-  const safeColors = colors.length > 0 ? colors : ['#0d3b66', '#2196b8'];
+  const safeColors = colors.length > 0 ? colors : ['#07314a', '#26a6a6'];
   const parsed = safeColors.map((c) => ({ raw: c, rgba: parseColor(c) }));
   const result: LayerFillColors[] = [];
 
@@ -105,25 +114,61 @@ export function resolveLayerPalette(
 
     if (low.rgba && high.rgba) {
       const mixed = lerpRgba(low.rgba, high.rgba, localT);
-      // Back layers sit slightly softer; front layers retain richer opacity
-      const crestAlpha = mixed.a * (0.76 + t * 0.16);
-      const deepColor: RgbaColor = {
-        r: mixed.r * 0.62,
-        g: mixed.g * 0.68,
-        b: mixed.b * 0.78,
+      // Back layers sit slightly softer & hazier; front layers have stronger contrast and translucency
+      const crestAlpha = mixed.a * (0.68 + t * 0.18);
+
+      const crestColor: RgbaColor = {
+        r: Math.min(255, mixed.r + 24 + t * 28),
+        g: Math.min(255, mixed.g + 42 + t * 38),
+        b: Math.min(255, mixed.b + 40 + t * 32),
+        a: crestAlpha,
+      };
+
+      const subsurfaceColor: RgbaColor = {
+        r: Math.min(255, mixed.r + 10 + t * 18),
+        g: Math.min(255, mixed.g + 26 + t * 26),
+        b: Math.min(255, mixed.b + 24 + t * 20),
+        a: mixed.a * (0.8 + t * 0.12),
+      };
+
+      const midColor: RgbaColor = {
+        r: mixed.r * (0.86 + t * 0.08),
+        g: mixed.g * (0.88 + t * 0.08),
+        b: mixed.b * (0.92 + t * 0.06),
         a: Math.min(1, mixed.a * (0.9 + t * 0.08)),
       };
+
+      const deepColor: RgbaColor = {
+        r: mixed.r * 0.42,
+        g: mixed.g * 0.5,
+        b: mixed.b * 0.62,
+        a: Math.min(1, mixed.a * (0.94 + t * 0.05)),
+      };
+
+      const glintColor: RgbaColor = {
+        r: Math.min(255, mixed.r + 125),
+        g: Math.min(255, mixed.g + 135),
+        b: Math.min(255, mixed.b + 125),
+        a: 0.35 + t * 0.35,
+      };
+
       result.push({
-        crest: formatRgba({ ...mixed, a: crestAlpha }),
+        crest: formatRgba(crestColor),
+        subsurface: formatRgba(subsurfaceColor),
+        mid: formatRgba(midColor),
         deep: formatRgba(deepColor),
+        glint: formatRgba(glintColor),
       });
     } else {
-      // Fallback for CSS named colors or hsl() strings
       const chosen = localT < 0.5 ? low.raw : high.raw;
-      const fallback = DEFAULT_FALLBACK_COLOR;
+      const fallback = formatRgba(DEFAULT_FALLBACK_COLOR);
+      const color = chosen || fallback;
       result.push({
-        crest: chosen || formatRgba(fallback),
-        deep: chosen || formatRgba(fallback),
+        crest: color,
+        subsurface: color,
+        mid: color,
+        deep: color,
+        glint: 'rgba(225, 248, 255, 0.45)',
       });
     }
   }

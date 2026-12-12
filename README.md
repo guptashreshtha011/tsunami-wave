@@ -138,18 +138,19 @@ Every field on `TsunamiOptions` is optional:
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `colors` | `string[]` | `['#071e3d', '#0d3b66', '#156594', '#2196b8', '#4ecdc4']` | Back-to-front layer colors (hex, `rgb()`, `rgba()`, or CSS colors), smoothly interpolated across `layers`. |
-| `waveHeight` | `number` | `48` | Amplitude of wave peaks in CSS pixels. |
-| `baseLevel` | `number` | `0.34` | Baseline water level from the bottom (`0.0` = bottom edge, `1.0` = top edge). |
+| `colors` | `string[]` | `['#041a2b', '#07314a', '#0a4f6b', '#12768c', '#26a6a6']` | Back-to-front layer colors (hex, `rgb()`, `rgba()`, or CSS colors), smoothly interpolated across `layers`. |
+| `waveHeight` | `number` | `54` | Amplitude of wave peaks in CSS pixels. |
+| `baseLevel` | `number` | `0.36` | Baseline water level from the bottom (`0.0` = bottom edge, `1.0` = top edge). |
 | `layers` | `number` | `5` | Number of overlapping depth wave layers (`1`–`12`, recommended `3`–`6`). |
 | `speed` | `number` | `1` | Horizontal wave velocity multiplier (negative values reverse direction). |
-| `consistency` | `number` | `0.65` | Wave regularity (`0.0` = choppy irregular peaks, `1.0` = smooth rolling swells). |
-| `foam` | `boolean` | `true` | Toggles white/translucent sea-foam crest highlights and mist spray particles. |
+| `consistency` | `number` | `0.38` | Ocean surface irregularity (`0.0` = smooth rolling swell, `1.0` = choppy irregular surface). |
+| `foam` | `boolean` | `true` | Toggles broken white-water crest foam, lacy surf, and sea-spray mist particles. |
 | `surgeInterval` | `number` | `12` | Interval in seconds for periodic larger tsunami swells (`0` to disable). |
 | `sound` | `boolean` | `false` | Enables procedural Web Audio API ocean sound synthesis synced to wave motion. |
 | `soundPreset` | `'calm-beach' \| 'deep-ocean' \| 'tsunami-roar' \| 'off'` | `'off'` | Procedural soundscape profile controlling filter sweep and noise balance. |
 | `volume` | `number` | `0.35` | Master audio volume (`0.0` to `1.0`). |
 | `zIndex` | `number` | `-1` | CSS `z-index` applied to the rendered canvas element. |
+| `interactive` | `boolean` | `false` | Enables subtle pointer-driven surface wake ripples via passive `window` listeners (`pointer-events` stays `none`). |
 | `positioning` | `'fixed' \| 'absolute'` | Auto (`'fixed'` on `body`, `'absolute'` on containers) | Overrides CSS positioning mode of the canvas. |
 
 ### Controller methods (`TsunamiEngine`)
@@ -173,7 +174,7 @@ initTsunami(document.body, {
   baseLevel: 0.28,
   layers: 4,
   speed: 0.85,
-  consistency: 0.82,
+  consistency: 0.2,
   foam: true,
   surgeInterval: 0,
   sound: true,
@@ -191,7 +192,7 @@ initTsunami(document.body, {
   baseLevel: 0.42,
   layers: 6,
   speed: 1.75,
-  consistency: 0.35,
+  consistency: 0.65,
   foam: true,
   surgeInterval: 7,
   sound: true,
@@ -209,7 +210,7 @@ initTsunami(document.body, {
   baseLevel: 0.32,
   layers: 5,
   speed: 0.95,
-  consistency: 0.74,
+  consistency: 0.28,
   foam: true,
   surgeInterval: 14,
 });
@@ -219,7 +220,7 @@ initTsunami(document.body, {
 
 ## Physics & limits
 
-`tsunami-wave` renders procedural HTML5 Canvas waves (multi-harmonic sine synthesis with asymmetric crest sharpening) and synthesized Web Audio pink/brown noise modulated by a low-pass `BiquadFilterNode`.
+`tsunami-wave` renders procedural HTML5 Canvas waves (multi-octave trochoidal/Gerstner-inspired synthesis with subsurface shading and broken foam) and synthesized Web Audio pink/brown noise modulated by a low-pass `BiquadFilterNode`.
 
 It is **not**:
 

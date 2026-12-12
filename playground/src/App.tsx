@@ -9,7 +9,9 @@ import {
 
 interface WavePreset {
   name: string;
-  options: Required<Omit<TsunamiOptions, 'positioning' | 'sound' | 'soundPreset' | 'volume'>>;
+  options: Required<
+    Omit<TsunamiOptions, 'positioning' | 'sound' | 'soundPreset' | 'volume' | 'interactive'>
+  >;
 }
 
 const SOUND_PRESETS: { value: TsunamiSoundPreset; label: string }[] = [
@@ -24,25 +26,39 @@ const PRESETS: WavePreset[] = [
     name: 'Deep Pacific',
     options: {
       colors: [...DEFAULT_TSUNAMI_OPTIONS.colors],
-      waveHeight: 48,
-      baseLevel: 0.34,
+      waveHeight: 54,
+      baseLevel: 0.36,
       layers: 5,
       speed: 1,
-      consistency: 0.65,
+      consistency: 0.38,
       foam: true,
       surgeInterval: 12,
       zIndex: -1,
     },
   },
   {
+    name: 'Sunlit Breaking Surf',
+    options: {
+      colors: ['#031521', '#063247', '#0b536b', '#1b7f8c', '#c78946'],
+      waveHeight: 68,
+      baseLevel: 0.38,
+      layers: 5,
+      speed: 1.45,
+      consistency: 0.56,
+      foam: true,
+      surgeInterval: 9,
+      zIndex: -1,
+    },
+  },
+  {
     name: 'Tsunami Surge',
     options: {
-      colors: ['#041328', '#082c54', '#0f4c81', '#1b7bb0', '#56cfe1'],
-      waveHeight: 82,
+      colors: ['#031122', '#062849', '#0d4a7a', '#1674a6', '#4dc9e0'],
+      waveHeight: 86,
       baseLevel: 0.42,
       layers: 6,
       speed: 1.8,
-      consistency: 0.38,
+      consistency: 0.62,
       foam: true,
       surgeInterval: 6,
       zIndex: -1,
@@ -52,27 +68,13 @@ const PRESETS: WavePreset[] = [
     name: 'Tropical Lagoon',
     options: {
       colors: ['#064e3b', '#0d9488', '#14b8a6', '#2dd4bf', '#99f6e4'],
-      waveHeight: 34,
+      waveHeight: 36,
       baseLevel: 0.28,
       layers: 4,
       speed: 0.85,
-      consistency: 0.82,
+      consistency: 0.2,
       foam: true,
       surgeInterval: 0,
-      zIndex: -1,
-    },
-  },
-  {
-    name: 'Bioluminescent Night',
-    options: {
-      colors: ['#070b24', '#101b4b', '#1d3b8b', '#0284c7', '#22d3ee'],
-      waveHeight: 54,
-      baseLevel: 0.36,
-      layers: 5,
-      speed: 1.25,
-      consistency: 0.55,
-      foam: true,
-      surgeInterval: 10,
       zIndex: -1,
     },
   },
@@ -80,11 +82,11 @@ const PRESETS: WavePreset[] = [
     name: 'Arctic Storm',
     options: {
       colors: ['#0f172a', '#1e293b', '#334155', '#475569', '#94a3b8'],
-      waveHeight: 74,
+      waveHeight: 78,
       baseLevel: 0.4,
       layers: 5,
       speed: 2.2,
-      consistency: 0.22,
+      consistency: 0.82,
       foam: true,
       surgeInterval: 8,
       zIndex: -1,
@@ -98,6 +100,7 @@ export default function App() {
     () => ({
       ...PRESETS[0].options,
       colors: [...PRESETS[0].options.colors],
+      interactive: true,
       sound: DEFAULT_TSUNAMI_OPTIONS.sound,
       soundPreset: DEFAULT_TSUNAMI_OPTIONS.soundPreset,
       volume: DEFAULT_TSUNAMI_OPTIONS.volume,
@@ -403,7 +406,7 @@ const wave = initTsunami(document.body, {
 
           <div className="control-row">
             <label className="control-label" htmlFor="consistency">
-              <span>Consistency (Choppy ↔ Smooth)</span>
+              <span>Consistency (Smooth ↔ Choppy)</span>
               <span className="control-value">{options.consistency.toFixed(2)}</span>
             </label>
             <input
@@ -458,6 +461,16 @@ const wave = initTsunami(document.body, {
               type="checkbox"
               checked={options.foam}
               onChange={(e) => updateOption('foam', e.target.checked)}
+            />
+          </label>
+
+          <label className="toggle-row" htmlFor="interactive">
+            <span>Pointer Wake Ripple</span>
+            <input
+              id="interactive"
+              type="checkbox"
+              checked={options.interactive}
+              onChange={(e) => updateOption('interactive', e.target.checked)}
             />
           </label>
 

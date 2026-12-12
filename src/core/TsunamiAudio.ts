@@ -427,7 +427,7 @@ export class TsunamiAudio {
     const tideBreath = 0.5 + 0.5 * Math.sin(state.wavePhase * 0.85);
     const heightFactor = clamp(state.waveHeight / 85, 0.12, 1.45);
     const speedFactor = clamp(Math.abs(state.speed) / 1.4, 0.08, 1.6);
-    const choppiness = 1 - clamp(state.consistency, 0, 1);
+    const choppiness = clamp(state.consistency, 0, 1);
 
     // Combine rhythmic wave swell + periodic tsunami surge envelope
     const swellEnergy = clamp(

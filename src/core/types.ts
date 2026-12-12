@@ -19,12 +19,12 @@ export interface TsunamiOptions {
   colors?: string[];
   /**
    * Amplitude of wave peaks in CSS pixels.
-   * @default 48
+   * @default 54
    */
   waveHeight?: number;
   /**
    * Baseline water surface height from the bottom edge (`0.0` = bottom, `1.0` = top).
-   * @default 0.34
+   * @default 0.36
    */
   baseLevel?: number;
   /**
@@ -38,12 +38,12 @@ export interface TsunamiOptions {
    */
   speed?: number;
   /**
-   * Wave regularity (`0.0` = choppy irregular peaks, `1.0` = smooth rolling swells).
-   * @default 0.65
+   * Ocean surface irregularity (`0.0` = smooth rolling swell, `1.0` = choppy multi-frequency ocean surface).
+   * @default 0.38
    */
   consistency?: number;
   /**
-   * Toggles white/translucent crest highlights and mist spray particles at wave peaks.
+   * Toggles broken white-water sea-foam crests, lacy surf, and sea-spray mist particles.
    * @default true
    */
   foam?: boolean;
@@ -62,6 +62,12 @@ export interface TsunamiOptions {
    * Defaults to `'fixed'` when mounted on `document.body`, and `'absolute'` otherwise.
    */
   positioning?: TsunamiPositioning;
+  /**
+   * Enables subtle pointer-driven surface ripple/wake interaction via passive `window` listeners
+   * while keeping `pointer-events: none` on the canvas so underlying UI stays clickable.
+   * @default false
+   */
+  interactive?: boolean;
   /**
    * Enables procedural Web Audio API ocean sound synthesis.
    * Audio starts on first user interaction or via `enableAudio()` / `toggleAudio()`.
@@ -94,6 +100,7 @@ export interface ResolvedTsunamiOptions {
   surgeInterval: number;
   zIndex: number;
   positioning?: TsunamiPositioning;
+  interactive: boolean;
   sound: boolean;
   soundPreset: TsunamiSoundPreset;
   volume: number;
@@ -103,15 +110,16 @@ export interface ResolvedTsunamiOptions {
  * Default ocean palette and physics settings for `tsunami-wave`.
  */
 export const DEFAULT_TSUNAMI_OPTIONS: ResolvedTsunamiOptions = {
-  colors: ['#071e3d', '#0d3b66', '#156594', '#2196b8', '#4ecdc4'],
-  waveHeight: 48,
-  baseLevel: 0.34,
+  colors: ['#041a2b', '#07314a', '#0a4f6b', '#12768c', '#26a6a6'],
+  waveHeight: 54,
+  baseLevel: 0.36,
   layers: 5,
   speed: 1,
-  consistency: 0.65,
+  consistency: 0.38,
   foam: true,
   surgeInterval: 12,
   zIndex: -1,
+  interactive: false,
   sound: false,
   soundPreset: 'off',
   volume: 0.35,
